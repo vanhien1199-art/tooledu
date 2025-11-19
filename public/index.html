@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tạo Ngân Hàng Câu Hỏi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="p-6">
+  <h1 class="text-2xl font-bold mb-4">Tạo Ngân Hàng Câu Hỏi</h1>
+
+  <div class="space-y-3">
+    <input id="mon_hoc" placeholder="Môn học" class="border p-2 w-full">
+    <input id="lop" placeholder="Lớp" class="border p-2 w-full">
+    <input id="bo_sach" placeholder="Bộ sách" class="border p-2 w-full">
+    <textarea id="bai_hoc" class="border p-2 w-full" placeholder="Chủ đề"></textarea>
+
+    <input id="c1" type="number" class="border p-2 w-full" placeholder="Một lựa chọn">
+    <input id="c2" type="number" class="border p-2 w-full" placeholder="Đúng/Sai">
+    <input id="c3" type="number" class="border p-2 w-full" placeholder="Điền khuyết">
+    <input id="c4" type="number" class="border p-2 w-full" placeholder="Kéo thả">
+    <input id="c5" type="number" class="border p-2 w-full" placeholder="Chùm">
+    <input id="c6" type="number" class="border p-2 w-full" placeholder="Tự luận">
+
+    <button id="btn" class="bg-blue-600 text-white px-4 py-2 rounded">Tạo Excel</button>
+  </div>
+
+  <script>
+    document.getElementById("btn").onclick = async () => {
+      const body = {
+        mon_hoc: mon_hoc.value,
+        lop: lop.value,
+        bo_sach: bo_sach.value,
+        bai_hoc: bai_hoc.value,
+        c1: Number(c1.value),
+        c2: Number(c2.value),
+        c3: Number(c3.value),
+        c4: Number(c4.value),
+        c5: Number(c5.value),
+        c6: Number(c6.value),
+      };
+
+      const res = await fetch("/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "questions.xlsx";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+  </script>
+</body>
+</html>
